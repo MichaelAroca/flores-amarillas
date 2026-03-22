@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flores Amarillas 🌼</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+background:#ffd60a;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.mensaje{
+opacity:0;
+max-width:600px;
+font-size:28px;
+margin-top:30px;
+transition:1.5s;
+color:#ffe066;
+}
+
+.flower{
+position:absolute;
+bottom:-100px;
+animation:flotar linear infinite;
+}
+
+.petalo{
+width:30px;
+height:45px;
+background:yellow;
+border-radius:50%;
+position:absolute;
+}
+
+.centro{
+width:30px;
+height:30px;
+background:#ff8800;
+border-radius:50%;
+position:absolute;
+top:22px;
+left:15px;
+}
+
+@keyframes flotar{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="mostrarMensaje()">Haz clic aquí 🌼</button>
+
+<div class="mensaje" id="mensaje">
+Para ti mi amor 🌼 Flores Amarillas <br><br>
+Siento mucho no haberte dado unas reales de las que mereces.<br>
+Lo siento 💛
+</div>
+
+<script>
+
+function mostrarMensaje(){
+
+document.getElementById("mensaje").style.opacity="1"
+
+setInterval(crearFlor,400)
+
+}
+
+function crearFlor(){
+
+let flower = document.createElement("div")
+flower.className="flower"
+
+flower.style.left = Math.random()*100 + "vw"
+flower.style.animationDuration = (Math.random()*4+4)+"s"
+
+for(let i=0;i<5;i++){
+
+let petalo = document.createElement("div")
+petalo.className="petalo"
+
+petalo.style.transform = `rotate(${i*72}deg) translateY(-18px)`
+
+flower.appendChild(petalo)
+
+}
+
+let centro = document.createElement("div")
+centro.className="centro"
+
+flower.appendChild(centro)
+
+document.body.appendChild(flower)
+
+setTimeout(()=>{
+flower.remove()
+},8000)
+
+}
+
+</script>
+
+</body>
+</html>
